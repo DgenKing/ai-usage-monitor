@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-usage-monitor"
+version = "1.0.0"
+description = "Linux desktop widget for Claude Code and OpenAI Codex usage limits"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["PyGObject>=3.42,<4"]
+keywords = ["claude-code", "codex", "usage", "rate-limit", "linux", "gtk", "desktop-widget"]
+
+[project.urls]
+Homepage = "https://github.com/DgenKing/ai-usage-monitor"
+Issues = "https://github.com/DgenKing/ai-usage-monitor/issues"
+
+[tool.setuptools]
+packages = ["usage_monitor"]
+
+[tool.setuptools.package-data]
+usage_monitor = ["meter.svg", "style.css"]

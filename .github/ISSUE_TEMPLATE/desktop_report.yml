@@ -1,0 +1,36 @@
+name: Desktop report
+description: Tell us how it runs on your distro and desktop, whether it works or not
+title: "Desktop report: "
+labels: [desktop-report]
+body:
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Fedora 43
+    validations:
+      required: true
+  - type: input
+    id: desktop
+    attributes:
+      label: Desktop and session
+      placeholder: KDE Plasma 6 on Wayland
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Installs and launches
+        - label: Shows Codex readings
+        - label: Shows Claude Code readings
+        - label: Tray icon
+        - label: Desktop alerts
+        - label: Always-on-top / dragging
+        - label: Starts at login
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that needed extra packages or didn't work.

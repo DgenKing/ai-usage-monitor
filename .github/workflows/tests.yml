@@ -1,0 +1,21 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install desktop test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 librsvg2-common desktop-file-utils xvfb xauth dbus-x11
+      - name: Test provider parsing and refresh policy
+        run: /usr/bin/python3 -B -m unittest discover -s tests -v
+      - name: Test user installation
+        run: sh tools/install_test.sh
+      - name: Test desktop controls in a private display
+        run: dbus-run-session -- xvfb-run -a /usr/bin/python3 -B tools/desktop_test.py

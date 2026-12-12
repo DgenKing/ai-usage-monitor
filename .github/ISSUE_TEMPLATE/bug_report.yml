@@ -1,0 +1,35 @@
+name: Bug report
+description: Something is wrong or a number looks off
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw, and the indicator shown (Sign in, Stale, Data mismatch…). Please don't paste account details or raw CLI output containing personal data.
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Ubuntu 26.04
+    validations:
+      required: true
+  - type: input
+    id: desktop
+    attributes:
+      label: Desktop and session
+      placeholder: GNOME on Wayland / KDE Plasma on X11
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: CLI versions
+      description: Output of `codex --version` and `claude --version`
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. A screenshot of the widget helps a lot.
